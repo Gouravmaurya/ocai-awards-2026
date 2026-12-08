@@ -1,0 +1,60 @@
+:root {
+  /* Apple Liquid Glass · Slate & White Palette */
+  --bg: #F5F5F7;
+  --surface: #ECEEF2;
+  --surface-card: rgba(255, 255, 255, 0.78);
+  --surface-solid: #FFFFFF;
+  --ink: #1D1D1F;
+  --muted: #515154;
+  --subtle: #6E6E73;
+  --line: rgba(15, 23, 42, 0.09);
+
+  --accent: #0F172A;
+  --accent-hover: #1E293B;
+  --accent-ink: #FFFFFF;
+  --blue: #0071E3;
+  --blue-hover: #0077ED;
+  --blue-soft: rgba(0, 113, 227, 0.1);
+
+  --glass-bg: rgba(255, 255, 255, 0.72);
+  --glass-border: rgba(255, 255, 255, 0.9);
+  --glass-shadow:
+    0 1px 2px rgba(15, 23, 42, 0.04),
+    0 12px 32px -8px rgba(15, 23, 42, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  --glass-shadow-hover:
+    0 2px 6px rgba(15, 23, 42, 0.05),
+    0 20px 44px -12px rgba(15, 23, 42, 0.13),
+    inset 0 1px 0 rgba(255, 255, 255, 1);
+
+  --hero-bg: #0F172A;
+  --hero-surface: rgba(30, 41, 59, 0.72);
+  --hero-ink: #F8FAFC;
+  --hero-muted: #94A3B8;
+
+  --alert: #D92D20;
+  --alert-soft: rgba(217, 45, 32, 0.1);
+  --success: #067647;
+  --success-soft: rgba(6, 118, 71, 0.1);
+  --warning: #B54708;
+  --warning-soft: rgba(181, 71, 8, 0.1);
+
+  /* Apple SF Pro / Inter Typography */
+  --font-display: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', system-ui, sans-serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', system-ui, sans-serif;
+
+  --step-display: clamp(2.75rem, 1.8rem + 3.6vw, 4.5rem);
+  --step-head: clamp(1.75rem, 1.3rem + 1.5vw, 2.5rem);
+  --step-lead: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+  --step-body: 1rem;
+  --step-small: 0.875rem;
+
+  /* Radii & Spring Timing */
+  --margin: clamp(1.25rem, 3vw, 3rem);
+  --gutter: clamp(1rem, 1.8vw, 1.5rem);
+  --radius-sm: 10px;
+  --radius-md: 18px;
+  --radius-lg: 24px;
+  --radius-pill: 999px;
+  --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+}

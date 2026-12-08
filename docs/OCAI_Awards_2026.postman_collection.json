@@ -1,0 +1,188 @@
+{
+  "info": {
+    "name": "OCAI Awards 2026 - Nomination & Management System",
+    "description": "Complete REST API collection for OCAI Awards 2026 (Customer & Admin endpoints).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:5000/api" },
+    { "key": "token", "value": "" },
+    { "key": "adminToken", "value": "" },
+    { "key": "awardId", "value": "" },
+    { "key": "nominationId", "value": "" },
+    { "key": "userId", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Register User",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/auth/register",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Priya Sharma\",\n  \"email\": \"priya@example.com\",\n  \"password\": \"Password@123\",\n  \"mobile\": \"+91 9876543210\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Login User",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/auth/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"aarav.kulkarni@example.com\",\n  \"password\": \"Password@123\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Login Admin",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/auth/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@ocaiawards.com\",\n  \"password\": \"Admin@2026\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Get Current User",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/auth/me"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Awards",
+      "item": [
+        {
+          "name": "Fetch Award Categories",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/awards?isActive=true&page=1&limit=12"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Nominations (Customer)",
+      "item": [
+        {
+          "name": "Submit Nomination",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "url": "{{baseUrl}}/nominations",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"awardCategory\": \"{{awardId}}\",\n  \"nominateFor\": \"someone\",\n  \"nomineeName\": \"Diya Verma\",\n  \"ageGroup\": \"8-17\",\n  \"mobile\": \"+91 9845001122\",\n  \"email\": \"diya.verma@example.com\",\n  \"socialMediaUrl\": \"https://instagram.com/diya.verma\",\n  \"biography\": \"Founded a neighborhood STEM and robotics club for middle-school students.\",\n  \"guardian\": {\n    \"name\": \"Kavita Verma\",\n    \"relationship\": \"Mother\",\n    \"mobile\": \"+91 9845001122\",\n    \"email\": \"kavita.verma@example.com\"\n  }\n}"
+            }
+          }
+        },
+        {
+          "name": "Fetch My Nominations",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/nominations/me?page=1&limit=10"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Admin",
+      "item": [
+        {
+          "name": "Get Dashboard Statistics",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }],
+            "url": "{{baseUrl}}/admin/dashboard"
+          }
+        },
+        {
+          "name": "Fetch All Nominations",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }],
+            "url": "{{baseUrl}}/admin/nominations?page=1&limit=10"
+          }
+        },
+        {
+          "name": "Update Nomination Status",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{adminToken}}" }
+            ],
+            "url": "{{baseUrl}}/admin/nominations/{{nominationId}}/status",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"Accepted\",\n  \"adminRemarks\": \"Verified impact and complete documentation.\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Create Award Category",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{adminToken}}" }
+            ],
+            "url": "{{baseUrl}}/admin/awards",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Healthcare Pioneer\",\n  \"description\": \"Recognizing accessible community healthcare innovations.\",\n  \"eligibilityCriteria\": \"Open to healthcare workers, founders, and researchers.\",\n  \"isActive\": true\n}"
+            }
+          }
+        },
+        {
+          "name": "Update Award Category",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{adminToken}}" }
+            ],
+            "url": "{{baseUrl}}/admin/awards/{{awardId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"isActive\": false\n}"
+            }
+          }
+        },
+        {
+          "name": "Fetch Registered Users",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }],
+            "url": "{{baseUrl}}/admin/users?page=1&limit=10"
+          }
+        },
+        {
+          "name": "Fetch User Details & Nominations",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }],
+            "url": "{{baseUrl}}/admin/users/{{userId}}"
+          }
+        }
+      ]
+    }
+  ]
+}
